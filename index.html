@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Image Puzzle</title>
-    <link href="assets/css/style.css" rel="stylesheet" />
-    <link href="assets/css/image-puzzle.css" rel="stylesheet" />
-    <script src="assets/js/image-puzzle.js"></script>
+    <title>Painting Puzzle</title>
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/image-puzzle.css" rel="stylesheet" />
+    <script src="js/image-puzzle.js"></script>
 </head>
 
 <body class="bg-info">
     <div id="collage">
-        <h2>Image Puzzle</h2>
+        <h2>Painting Puzzle</h2>
         <hr />
         <div id="playPanel" style="padding:5px;display:none;">
             <h3 id="imgTitle"></h3>
@@ -34,7 +34,7 @@
                         <label for="easy">Easy</label>
                         <input type="radio" name="level" id="medium" value="4" onchange="imagePuzzle.startGame(images, this.value);" />
                         <label for="medium">Medium</label>
-                        <input type="radio" name="level" id="hard" value="5" onchange="imagePuzzle.startGame(images, this.value);" />
+                    </br><input type="radio" name="level" id="hard" value="5" onchange="imagePuzzle.startGame(images, this.value);" />
                         <label for="hard">Hard</label>
                     </p>
                     <div>
@@ -46,10 +46,10 @@
         </div>
         <div id="gameOver" style="display:none;">
             <div class="game-over-box">
-                <h2>Game Over!!</h2>
-                Congratulations!! <br /> You have completed this picture.
-                <br /> Steps: <span class="stepCount">0</span> steps.
-                <br /> Time Taken: <span class="timeCount">0</span> seconds<br />
+                <h2>Congratulations!</h2>
+                <br /> You assembled a masterpiece!
+                <br /> Steps: <span class="stepCount, bold-text">0</span> steps.
+                <br /> Time Taken: <span class="timeCount, bold-text">0</span> seconds<br />
                 <div>
                     <button type="button" class="btn" onclick="window.location.reload(true);">Play Again</button>
                 </div>
@@ -60,9 +60,9 @@
             // Add your own pictures here! Put the files in the images folder.
             // Square pictures (same width and height) work best.
             var images = [
-                { src: 'assets/img/sunset.jpg', title: 'Sunset' },
-                { src: 'assets/img/ocean.jpg', title: 'Ocean' },
-                { src: 'assets/img/forest.jpg', title: 'Forest' }
+                { src: 'images/Mona-Lisa.jpg', title: 'Mona Lisa' },
+                { src: 'images/Starry-Night.png', title: 'Starry Night' },
+                { src: 'images/Woman-with-a-Parasol.jpg', title: 'Woman with a Parasol' }
             ];
 
             window.onload = function () {

@@ -63,7 +63,7 @@
 
 #stepBox .stepCount {
     font-size: 36px;
-    color: #17a2b8;
+    color: #455dc9;
 }
 
 #timeBox {
@@ -78,6 +78,6 @@
 .game-over-box {
     padding: 5px 10px 20px;
     text-align: center;
-    background-color: #fc9e9e;
+    background-color: #9efca0;
     border-radius: 8px;
 }
