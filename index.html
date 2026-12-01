@@ -1,16 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-	<meta charset="utf-8">
-	<title>Website Template</title>
-	<link rel="stylesheet" href="./assets/css/styles.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Puzzle</title>
+    <link href="assets/css/style.css" rel="stylesheet" />
+    <link href="assets/css/image-puzzle.css" rel="stylesheet" />
+    <script src="assets/js/image-puzzle.js"></script>
 </head>
-<body>
 
-	<h1>Website Template</h1>
-	<p>Fork and use this template repo (a.k.a. "boilerplate") for any web project</p>
-	<img src="assets/img/cat.jpg" alt="">
+<body class="bg-info">
+    <div id="collage">
+        <h2>Image Puzzle</h2>
+        <hr />
+        <div id="playPanel" style="padding:5px;display:none;">
+            <h3 id="imgTitle"></h3>
+            <hr />
+            <div class="game-area">
+                <ul id="sortable" class="sortable"></ul>
+                <div id="actualImageBox">
+                    <div id="stepBox">
+                        <div>Steps:</div>
+                        <div class="stepCount">0</div>
+                    </div>
+                    <div id="timeBox">
+                        Time Taken: <span id="timerPanel">0</span> secs
+                    </div>
+                    <img id="actualImage" alt="Target picture" />
+                    <div>Re-arrange to create a picture like this.</div>
+                    <p id="levelPanel">
+                        <input type="radio" name="level" id="easy" checked="checked" value="3" onchange="imagePuzzle.startGame(images, this.value);" />
+                        <label for="easy">Easy</label>
+                        <input type="radio" name="level" id="medium" value="4" onchange="imagePuzzle.startGame(images, this.value);" />
+                        <label for="medium">Medium</label>
+                        <input type="radio" name="level" id="hard" value="5" onchange="imagePuzzle.startGame(images, this.value);" />
+                        <label for="hard">Hard</label>
+                    </p>
+                    <div>
+                        <button id="btnRule" type="button" class="btn" onclick="rules();">Rules</button>
+                        <button id="newPhoto" type="button" class="btn" onclick="restart();">Another Photo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="gameOver" style="display:none;">
+            <div class="game-over-box">
+                <h2>Game Over!!</h2>
+                Congratulations!! <br /> You have completed this picture.
+                <br /> Steps: <span class="stepCount">0</span> steps.
+                <br /> Time Taken: <span class="timeCount">0</span> seconds<br />
+                <div>
+                    <button type="button" class="btn" onclick="window.location.reload(true);">Play Again</button>
+                </div>
+            </div>
+        </div>
 
-	<script src="./assets/js/main.js"></script>
+        <script>
+            // Add your own pictures here! Put the files in the images folder.
+            // Square pictures (same width and height) work best.
+            var images = [
+                { src: 'assets/img/sunset.jpg', title: 'Sunset' },
+                { src: 'assets/img/ocean.jpg', title: 'Ocean' },
+                { src: 'assets/img/forest.jpg', title: 'Forest' }
+            ];
+
+            window.onload = function () {
+                var gridSize = document.querySelector('#levelPanel input[type="radio"]:checked').getAttribute('value');
+                imagePuzzle.startGame(images, gridSize);
+            };
+            function restart() {
+                // Pick a new photo, keeping the current difficulty
+                imagePuzzle.currentImage = null; // forget the old photo so a new one is chosen
+                var gridSize = document.querySelector('#levelPanel input[type="radio"]:checked').getAttribute('value');
+                imagePuzzle.startGame(images, gridSize, true);
+            }
+            function rules() {
+                alert('Re-arrange the image parts so they form the picture correctly.\nClick one piece, then another to swap them (or drag and drop).\nThe number of steps taken will be counted.');
+            }
+        </script>
+    </div>
 </body>
+
 </html>
