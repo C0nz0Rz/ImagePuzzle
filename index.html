@@ -37,7 +37,7 @@
                         <label for="easy">Easy</label>
                         <input type="radio" name="level" id="medium" value="4" onchange="imagePuzzle.startGame(images, this.value);" />
                         <label for="medium">Medium</label>
-                    </br><input type="radio" name="level" id="hard" value="5" onchange="imagePuzzle.startGame(images, this.value);" />
+                    <br><input type="radio" name="level" id="hard" value="5" onchange="imagePuzzle.startGame(images, this.value);" />
                         <label for="hard">Hard</label>
                     </p>
                     <div>
@@ -51,8 +51,8 @@
             <div class="game-over-box">
                 <h2>Congratulations!</h2>
                 <br /> You assembled a masterpiece!
-                <br /> Steps: <span class="stepCount, bold-text">0</span> steps.
-                <br /> Time Taken: <span class="timeCount, bold-text">0</span> seconds<br />
+                <br /> Steps: <span class="stepCount bold-text">0</span> steps.
+                <br /> Time Taken: <span class="timeCount bold-text">0</span> seconds<br />
                 <div>
                     <button type="button" class="btn" onclick="window.location.reload(true);">Play Again</button>
                 </div>
@@ -60,11 +60,11 @@
         </div>
 
         <script>
-            // Square pictures
+            // Square pictures. 'page' is the info page to open when the puzzle is solved.
             var images = [
-                { src: 'assets/img/Mona-Lisa.jpg', title: 'Mona Lisa' },
-                { src: 'assets/img/Starry-Night.png', title: 'Starry Night' },
-                { src: 'assets/img/Woman-with-a-Parasol.jpg', title: 'Woman with a Parasol' }
+                { src: 'assets/img/Mona-Lisa.jpg', title: 'Mona Lisa', page: 'monalisa.html' },
+                { src: 'assets/img/Starry-Night.png', title: 'Starry Night', page: 'starrynight.html' },
+                { src: 'assets/img/Woman-with-a-Parasol.jpg', title: 'Woman with a Parasol', page: 'parasol.html' }
             ];
 
             window.onload = function () {
