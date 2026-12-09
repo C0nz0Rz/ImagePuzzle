@@ -169,10 +169,18 @@ var imagePuzzle = {
         return Math.floor((new Date().getTime() - this.startTime) / 1000);
     },
 
-    gameOver: function () {
-        clearInterval(this.timerId);
-        document.querySelector('.timeCount').textContent = this.secondsElapsed();
-        document.getElementById('playPanel').style.display = 'none';
-        document.getElementById('gameOver').style.display = 'block';
+gameOver: function () {
+    clearInterval(this.timerId);
+
+    // If this picture has an info page, go there when the puzzle is solved
+    if (this.currentImage.page) {
+        window.location.href = this.currentImage.page;
+        return;
     }
+
+    // Otherwise, show the plain Game Over screen
+    document.querySelector('.timeCount').textContent = this.secondsElapsed();
+    document.getElementById('playPanel').style.display = 'none';
+    document.getElementById('gameOver').style.display = 'block';
+}
 };
