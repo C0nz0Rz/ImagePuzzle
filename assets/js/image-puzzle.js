@@ -8,19 +8,17 @@ var imagePuzzle = {
     selectedTile: null,
     draggedTile: null,
 
-    // Start (or restart) a game. Called from the HTML page.
+    // Start
     startGame: function (images, gridSize, newPhoto) {
         this.gridSize = parseInt(gridSize);
         this.stepCount = 0;
         this.selectedTile = null;
 
-        // Keep the current photo when only the level changed.
-        // Pick a new random photo on first load or when "Another Photo" is clicked.
+        // Trying to add logic to have a new image everytime you play
         if (!this.currentImage || newPhoto) {
             this.currentImage = this.pickRandomImage(images);
         }
 
-        // Show the play panel, hide the game over panel
         document.getElementById('playPanel').style.display = 'block';
         document.getElementById('gameOver').style.display = 'none';
 
@@ -33,7 +31,7 @@ var imagePuzzle = {
         this.startTimer();
     },
 
-    // Choose a random photo that is different from the last one
+    // Random image
     pickRandomImage: function (images) {
         if (images.length === 1) return images[0];
         var choice;
@@ -56,7 +54,7 @@ var imagePuzzle = {
             var row = Math.floor(i / size);
             var col = i % size;
             var li = document.createElement('li');
-            li.setAttribute('data-index', i); // where this piece belongs
+            li.setAttribute('data-index', i);
             li.setAttribute('draggable', 'true');
             li.style.backgroundImage = 'url("' + this.currentImage.src + '")';
             li.style.backgroundPosition =
